@@ -2,11 +2,6 @@
 
 GarMap Community là dự án độc lập, mã nguồn mở theo giấy phép MIT, đưa dẫn đường xe máy, ô tô và đi bộ lên **Garmin Forerunner 255 thường** (màn tròn 260 × 260, MIP, không cảm ứng, 5 nút). Dự án không phải sản phẩm chính thức của Garmin và hiện chỉ đóng gói cho Forerunner 255 thường, chưa hứa hỗ trợ 255S, 255 Music hay các mẫu Garmin khác.
 
-<p align="center">
-  <img src="docs/screenshots/ui51/day_nav_1040.png" alt="GarMap giao diện Sáng trên Forerunner 255" width="260">
-  <img src="docs/screenshots/ui51/night_nav_1040.png" alt="GarMap giao diện Tối trên Forerunner 255" width="260">
-</p>
-
 ## Kiến trúc
 
 GarMap gồm Connect IQ Watch App, Web Planner và backend. Người dùng chọn hành trình trong Google Maps rồi ấn **Gửi tới GarMap** qua phím tắt iPhone, hoặc điền điểm đi, điểm đến, điểm dừng trong Web Planner rồi ấn **Gửi tới đồng hồ**. Hai cách dùng chung backend, cùng hộp thư của đồng hồ đã ghép nối và cùng kết quả trên đồng hồ. Mở GarMap trên đồng hồ để nhận tuyến mới nhất, bấm **START** để dẫn đường.
