@@ -1,0 +1,22 @@
+<strings>
+    <string id="AppName">GarMap</string>
+    <string id="AppNameBeta">GarMap Community</string>
+    <string id="RouteCodeTitle">Mã tuyến (6 ký tự)</string>
+    <string id="BackendUrlTitle">Địa chỉ backend (Dev)</string>
+    <string id="SimModeTitle">Chế độ mô phỏng (Simulator)</string>
+    <string id="GnssModeTitle">Chế độ định vị vệ tinh</string>
+    <string id="GnssSatIq">Chọn tự động</string>
+    <string id="GnssGpsOnly">Chỉ GPS</string>
+    <string id="GnssAllSystems">Tất cả các hệ thống</string>
+    <string id="GnssMultiBand">Tất cả + Đa băng tần</string>
+    <string id="AutoRerouteTitle">Tự định tuyến lại</string>
+    <string id="DarkTitle">Giao diện tối tương phản (tắt để dùng Sáng tương phản)</string>
+    <string id="BasemapModeTitle">Bản đồ nền</string>
+    <string id="BasemapAuto">Tự động (Ảnh+Vector)</string>
+    <string id="BasemapVector">Chỉ Vector</string>
+    <string id="VehicleTitle">Phương tiện cho tuyến tới</string>
+    <string id="VehicleDefault">Theo nguồn</string>
+    <string id="Motorcycle">Xe máy</string>
+    <string id="Car">Ô tô</string>
+    <string id="Walking">Đi bộ</string>
+</strings>

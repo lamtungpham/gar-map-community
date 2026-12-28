@@ -1,0 +1,50 @@
+# Build outputs
+bin/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Signing keys (NEVER commit)
+*.der
+*.p12
+*.pem
+*.key
+developer_key*
+
+# Logs & OS/Editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Planner dependencies & runtime route store
+planner/node_modules/
+planner/data/
+
+# Vercel & local env files (NEVER commit)
+.vercel/
+.env
+.env.*
+planner/.vercel/
+planner/.env
+planner/.env.*
+
+# Community snapshot safety
+.env
+.env.*
+!.env.example
+*.der
+*.key
+*.pem
+*.p12
+developer_key*
+signing_key*
+bin/
+build/
+dist/
+*.prg
+*.iq
+*.shortcut
+.DS_Store
+node_modules/
+.vercel/

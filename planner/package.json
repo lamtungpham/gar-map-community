@@ -1,0 +1,20 @@
+{
+  "name": "gar-map-planner",
+  "version": "0.5.2",
+  "private": true,
+  "type": "module",
+  "description": "Local web planner and chunked route backend for GarMap (Garmin Forerunner 255)",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^2.0.4",
+    "@upstash/redis": "^1.34.3",
+    "pbf": "^4.0.1",
+    "pngjs": "^7.0.0"
+  }
+}

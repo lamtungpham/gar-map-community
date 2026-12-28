@@ -1,0 +1,39 @@
+<settings>
+    <setting propertyKey="@Properties.routeCode" title="@Strings.RouteCodeTitle">
+        <settingConfig type="alphaNumeric" maxLength="10" />
+    </setting>
+    <setting propertyKey="@Properties.backendUrl" title="@Strings.BackendUrlTitle">
+        <settingConfig type="alphaNumeric" maxLength="120" />
+    </setting>
+    <setting propertyKey="@Properties.simMode" title="@Strings.SimModeTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.gnssMode" title="@Strings.GnssModeTitle">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.GnssGpsOnly</listEntry>
+            <listEntry value="2">@Strings.GnssAllSystems</listEntry>
+            <listEntry value="3">@Strings.GnssMultiBand</listEntry>
+            <listEntry value="0">@Strings.GnssSatIq</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.autoReroute" title="@Strings.AutoRerouteTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.mapDark" title="@Strings.DarkTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.basemapMode" title="@Strings.BasemapModeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BasemapAuto</listEntry>
+            <listEntry value="1">@Strings.BasemapVector</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.vehicle" title="@Strings.VehicleTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.VehicleDefault</listEntry>
+            <listEntry value="1">@Strings.Motorcycle</listEntry>
+            <listEntry value="2">@Strings.Car</listEntry>
+            <listEntry value="3">@Strings.Walking</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

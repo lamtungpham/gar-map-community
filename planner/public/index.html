@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarMap Planner — Lập tuyến cho Garmin FR255</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <header class="brand">
+        <h1>GarMap Planner</h1>
+        <span class="badge">Beta 0.5.2 · Thử nghiệm</span>
+      </header>
+
+      <p class="notice">
+        <strong>Bản thử nghiệm (Beta 0.5.2):</strong> không có SLA production.
+        Định tuyến &amp; tự định tuyến lại dùng <strong>FOSSGIS Valhalla</strong> (fair-use, không SLA).
+        Bản đồ &amp; đường phố từ <strong>OpenStreetMap / OpenFreeMap</strong> theo giấy phép ODbL
+        (© OpenMapTiles © OpenStreetMap contributors, tile nền ảnh © OpenStreetMap France), không bảo đảm độ chính xác tuyệt đối tại Việt Nam.
+        Gói tuyến tự hết hạn sau <strong>24 giờ</strong> (gói reroute 6 giờ) và có thể xóa ngay.
+        <a href="/privacy">Chính sách quyền riêng tư</a>.
+      </p>
+
+      <!-- Ghép nối & Hộp thư đồng hồ (Mốc 4.2: nhớ đồng hồ trên trình duyệt, không cần Connect IQ hằng ngày) -->
+      <section class="card-box pair-card" id="pairCard">
+        <div class="card-head">
+          <h2>Ghép nối &amp; Hộp thư đồng hồ</h2>
+          <span class="pill" id="pairBadge">Chưa ghép</span>
+        </div>
+
+        <div id="pairUnpairedArea">
+          <div class="ver-warn">
+            <strong>Ghép nối 1 lần — sau đó đổi tuyến không cần mở Connect IQ.</strong>
+            Cần <strong>GarMap Community 0.4.1+</strong> (khuyến nghị <strong>0.5.2</strong>; bản 0.3.0 chưa hỗ trợ hộp thư).
+            <strong>Mã ghép nối 6 ký tự</strong> (1 lần, 10 phút) <strong>khác</strong> mã tuyến dự phòng.
+          </div>
+          <ol class="pair-steps">
+            <li>Cài/cập nhật <strong>GarMap Community</strong> qua Connect IQ <strong>1 lần duy nhất</strong>.</li>
+            <li>Trên đồng hồ: giữ <strong>UP</strong> → <strong>Ghép nối</strong> → bấm <strong>START</strong> lấy mã 6 ký tự.</li>
+            <li>Nhập mã bên dưới để ghép nối và nhận khóa gửi phím tắt iPhone (1 lần).</li>
+          </ol>
+          <div class="inline-row">
+            <input id="pairCodeInput" type="text" maxlength="8" placeholder="Mã ghép nối 6 ký tự (từ menu đồng hồ)" autocomplete="off" />
+            <button type="button" class="mini-btn strong" id="claimPairBtn">Ghép nối</button>
+          </div>
+        </div>
+
+        <div id="pairTokenReveal" class="token-reveal hidden">
+          <div class="token-warn">Chỉ hiển thị <strong>1 lần</strong> — hãy sao chép để dán vào phím tắt iPhone <strong>Gửi tới GarMap</strong>:</div>
+          <code id="revealedToken"></code>
+          <div class="inline-row" style="margin-top:6px;">
+            <button type="button" class="mini-btn strong" id="copyTokenBtn">Sao chép khóa gửi phím tắt</button>
+            <button type="button" class="mini-btn" id="hideTokenBtn">Đã sao chép (Ẩn)</button>
+          </div>
+        </div>
+
+        <div id="pairPairedArea" class="hidden">
+          <div class="watch-id-row">
+            <span>Đang gửi tới: <strong id="watchLabelText">FR255</strong></span>
+            <button type="button" class="mini-btn" id="renameWatchBtn">Đổi tên</button>
+          </div>
+          <div id="watchLabelForm" class="inline-row hidden" style="margin-bottom:6px;">
+            <input id="watchLabelInput" type="text" maxlength="32" placeholder="Biệt danh hiển thị (không phải mật khẩu)" autocomplete="off" />
+            <button type="button" class="mini-btn strong" id="saveWatchLabelBtn">Lưu</button>
+            <button type="button" class="mini-btn" id="cancelWatchLabelBtn">Hủy</button>
+          </div>
+          <p class="hint-sm">
+            Trình duyệt này đã nhớ đồng hồ qua khóa gửi lưu cục bộ — lần sau chỉ cần đổi điểm đến rồi bấm <strong>Gửi tới đồng hồ</strong>, không cần mở Connect IQ.
+            Đổi trình duyệt, xóa dữ liệu trình duyệt hoặc đổi điện thoại thì ghép nối lại.
+          </p>
+          <div class="inbox-status" id="inboxSummaryText">Hộp thư trống.</div>
+          <div class="btn-wrap-row">
+            <button type="button" class="mini-btn" id="refreshInboxBtn">Làm mới</button>
+            <button type="button" class="mini-btn" id="clearInboxBtn">Xóa tuyến chờ</button>
+          </div>
+          <details><summary>Quản lý kết nối</summary>
+            <button type="button" class="mini-btn" id="rotateTokenBtn">Đổi khóa gửi</button>
+            <button type="button" class="mini-btn danger" id="unpairBtn">Hủy ghép nối</button>
+          </details>
+        </div>
+        <div class="status" id="pairStatus"></div>
+      </section>
+
+      <!-- Dán liên kết Google Maps (0.4.1: hiện rõ nhãn gốc vs địa chỉ OSM + chọn ứng viên) -->
+      <section class="card-box gmaps-card">
+        <div class="card-head">
+          <h2>Dán liên kết Google Maps</h2>
+          <span class="pill soft">Xem trước trước khi gửi</span>
+        </div>
+        <div class="inline-row">
+          <input id="gmapsInput" type="url" placeholder="https://maps.app.goo.gl/... hoặc google.com/maps/dir/..." autocomplete="off" />
+          <button type="button" class="mini-btn strong" id="parseGmapsBtn">Phân tích</button>
+        </div>
+        <div id="gmapsWarnings" class="warn-box hidden"></div>
+        <div id="gmapsPoints" class="gmaps-points hidden"></div>
+      </section>
+
+      <!-- Lập tuyến thủ công / chỉnh sửa điểm -->
+      <section class="controls">
+        <div class="point-box" id="startBox">
+          <div class="point-head">
+            <span class="dot start-dot"></span>
+            <label for="startInput">Điểm bắt đầu</label>
+            <button type="button" class="mini-btn" id="pickStartBtn">Chạm bản đồ</button>
+          </div>
+          <input id="startInput" type="text" placeholder="Tìm địa điểm hoặc nhập lat, lon..." autocomplete="off" />
+          <ul class="suggestions" id="startSug"></ul>
+        </div>
+
+        <div id="waypointsBox" class="waypoints-box hidden"></div>
+
+        <div class="point-box" id="endBox">
+          <div class="point-head">
+            <span class="dot end-dot"></span>
+            <label for="endInput">Điểm đến</label>
+            <button type="button" class="mini-btn" id="pickEndBtn">Chạm bản đồ</button>
+          </div>
+          <input id="endInput" type="text" placeholder="Tìm địa điểm hoặc nhập lat, lon..." autocomplete="off" />
+          <ul class="suggestions" id="endSug"></ul>
+        </div>
+
+        <p class="hint-sm">Sai điểm đi? Kiểm tra quyền vị trí chính xác, lat là vĩ độ, lon là kinh độ và khóa gửi phím tắt còn hiệu lực.</p>
+        <label for="vehicleMode">Phương tiện</label>
+        <select id="vehicleMode">
+          <option value="motorcycle">Xe máy</option>
+          <option value="auto">Ô tô</option>
+          <option value="pedestrian">Đi bộ</option>
+        </select>
+        <p class="hint-sm"><strong id="vehicleSource"></strong> Ưu tiên khi nhận tuyến qua hộp thư từ phím tắt theo thứ tự đồng hồ chốt cho lần tới → phím tắt chọn → Google Maps → lựa chọn đã lưu → xe máy. Trên web, kiểm tra phương tiện trước khi gửi. Đổi ngay trên đồng hồ từ Beta 0.4.7+. Đi bộ chỉ giữ cảnh báo đường sắt.</p>
+        <details class="fallback-box" id="trafficOptions">
+          <summary>Cảnh báo giao thông</summary>
+          <div class="traffic-options">
+            <label><input type="checkbox" value="1" checked> Camera tốc độ</label>
+            <label><input type="checkbox" value="2" checked> Camera đèn đỏ</label>
+            <label><input type="checkbox" value="3" checked> Giới hạn tốc độ</label>
+            <label><input type="checkbox" value="4" checked> Giao cắt đường sắt</label>
+            <label><input type="checkbox" value="5" checked> Trạm thu phí</label>
+            <label><input type="checkbox" value="6" checked> Khu dân cư</label>
+            <label><input type="checkbox" value="7" checked> Cấm vượt</label>
+          </div>
+          <p class="hint-sm">Đồng hồ cần Beta 0.4.7+ (khuyến nghị 0.5.2) để hiện cảnh báo. Camera cố định tại Việt Nam còn rất thưa. Dữ liệu <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> có thể thiếu hoặc cũ. Hãy theo biển báo tại chỗ.</p>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="secondary-btn" id="previewRouteBtn">Xem trước tuyến</button>
+          <button type="button" class="primary-btn inbox-btn hidden" id="sendInboxBtn">Gửi tới đồng hồ</button>
+          <button type="button" class="ghost-btn" id="promptPairBtn">Ghép nối đồng hồ ở trên để gửi không cần Connect IQ</button>
+          <button type="button" class="ghost-btn" id="presetBtn">Mẫu công cộng: Nhà Hát Lớn → Văn Miếu</button>
+        </div>
+
+        <details class="fallback-box" id="fallbackCodeDetails" open>
+          <summary>Đường dự phòng: Mã tuyến 6 ký tự (khi chưa ghép nối / bản 0.3.0)</summary>
+          <p class="hint-sm" style="margin:6px 0 8px;">
+            Mã tuyến 6 ký tự (hiệu lực 24 giờ, cần nhập trong Garmin Connect) <strong>khác</strong> mã ghép nối. Chỉ dùng khi chưa ghép nối hoặc còn dùng bản 0.3.0.
+          </p>
+          <button type="button" class="secondary-btn" id="routeBtn">Tạo mã tuyến 6 ký tự (dự phòng)</button>
+        </details>
+
+        <div class="status" id="statusMsg"></div>
+      </section>
+
+      <section class="result hidden" id="resultSection">
+        <div class="code-card" id="codeCard">
+          <div>
+            <div class="code-label" id="codeLabel">Mã tuyến GarMap (hiệu lực 24 giờ)</div>
+            <div class="code-value" id="routeCode">------</div>
+          </div>
+          <div class="code-btns">
+            <button type="button" class="mini-btn strong" id="copyCodeBtn">Sao chép</button>
+            <button type="button" class="mini-btn danger" id="deleteBtn">Xóa gói</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat"><span id="statDist">-</span><small>Quãng đường</small></div>
+          <div class="stat"><span id="statDur">-</span><small>Thời gian</small></div>
+          <div class="stat"><span id="statMan">-</span><small>Chỉ dẫn</small></div>
+          <details><summary>Chẩn đoán</summary><div class="stat"><span id="statRouteBytes">-</span><small>Tuyến (B)</small></div>
+          <div class="stat"><span id="statStreetBytes">-</span><small>Streets (B)</small></div>
+          <div class="stat"><span id="statChunks">-</span><small>Số phần</small></div></details>
+        </div>
+
+        <section aria-labelledby="trafficHeading">
+          <h2 id="trafficHeading">Cảnh báo dọc tuyến</h2>
+          <p class="hint-sm" id="trafficSummary"></p>
+          <ol class="maneuvers" id="trafficList"></ol>
+        </section>
+
+        <div class="maneuver-head">
+          <h2>Danh sách chỉ dẫn (tính lại bằng OSM/Valhalla)</h2>
+        </div>
+        <ol class="maneuvers" id="maneuverList"></ol>
+      </section>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div class="map-hint hidden" id="mapHint">Chạm lên bản đồ để đặt điểm</div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

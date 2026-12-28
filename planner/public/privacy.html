@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách quyền riêng tư — GarMap Community</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-bg: #e0f2fe;
+      --accent-dark: #0369a1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 8px;
+      color: var(--text);
+    }
+
+    p, li {
+      font-size: 15px;
+      color: #1e293b;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    a {
+      color: var(--accent-dark);
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 36px 24px 56px; }
+      .container { padding: 36px 40px 40px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="top-row">
+        <span class="badge">GarMap Community 0.5.2 · Garmin Forerunner 255</span>
+        <a class="back-link" href="/">← Quay lại GarMap Planner</a>
+      </div>
+      <h1>Chính sách quyền riêng tư — GarMap Community</h1>
+      <p class="meta">
+        Cập nhật lần cuối: <strong>28/12/2026</strong> ·
+        Người vận hành: <strong>YOUR_NAME_OR_ORGANIZATION</strong> ·
+        Liên hệ: <a href="mailto:maintainer@example.com">maintainer@example.com</a>
+      </p>
+    </header>
+
+    <p>
+      Trang này mô tả cách <strong>GarMap Community (phiên bản 0.5.2)</strong> — gồm Web Planner tại
+      <code>https://garmap.example.com</code> và ứng dụng đồng hồ <strong>GarMap Community</strong> trên
+      <strong>Garmin Forerunner 255</strong> — xử lý dữ liệu khi bạn lập tuyến, chia sẻ liên kết Google Maps,
+      ghép nối đồng hồ, tự định tuyến lại và dẫn đường.
+      Đây là dự án độc lập, thử nghiệm (Beta), <strong>không</strong> phải sản phẩm chính thức của Garmin.
+    </p>
+
+    <div class="callout">
+      <strong>Tóm tắt nhanh:</strong> GarMap Community 0.5.2 không yêu cầu tài khoản đăng nhập,
+      <strong>không bán dữ liệu</strong>, <strong>không hiển thị quảng cáo</strong> và
+      <strong>không theo dõi vị trí GPS liên tục trên máy chủ</strong>.
+    </div>
+
+    <h2>1. Dữ liệu được xử lý và mục đích sử dụng</h2>
+    <ul>
+      <li>
+        <strong>Trên Web Planner (<code>https://garmap.example.com</code>):</strong> bạn chọn điểm đi, điểm đến và điểm dừng bằng tìm kiếm, chạm bản đồ hoặc nhập tọa độ. Web nhớ phương tiện trong localStorage. Hệ thống dùng các điểm đã chọn để tính tuyến theo phương tiện đã chọn, cắt hành lang đường phố xung quanh và đóng gói thành mã tuyến 6 ký tự.
+      </li>
+      <li>
+        <strong>Phân tích liên kết Google Maps (0.4.0):</strong> khi bạn dán liên kết Google Maps vào Web Planner
+        hoặc chia sẻ qua phím tắt iPhone <strong>Gửi tới GarMap</strong>, backend chỉ theo chuyển hướng HTTP tới
+        danh sách tên miền Google Maps hợp lệ để tách điểm đi/đến/điểm dừng. Backend <strong>không</strong> cào HTML,
+        <strong>không</strong> ghi log liên kết Google Maps hay tọa độ người dùng. Với liên kết thiếu điểm đi hoặc dùng nhãn như Nhà riêng, backend dùng vị trí được gửi cùng yêu cầu khi bạn đã cấp quyền Vị trí cho phím tắt.
+        Tọa độ điểm đi có sẵn trong liên kết được ưu tiên. Nhãn riêng tư được bỏ qua khi tra cứu Photon.
+      </li>
+      <li>
+        <strong>Cảnh báo giao thông (từ 0.4.3).</strong> Backend khớp tuyến với bản trích xuất công khai
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a>.
+        Chỉ những cảnh báo đã chọn dọc tuyến được lưu cùng gói tuyến với thời hạn tương ứng.
+        Đồng hồ dùng gói lưu cục bộ để hiển thị và phát tín hiệu, kể cả khi mất mạng.
+        GarMap không gửi GPS theo thời gian thực để lấy cảnh báo, kể cả khi cảnh báo đang bật.
+      </li>
+      <li>
+        <strong>Ghép nối đồng hồ, nhớ phiên trình duyệt &amp; Hộp thư tuyến (0.4.0 – 0.4.2):</strong>
+        <ul>
+          <li>
+            Mã ghép nối 6 ký tự chỉ dùng <strong>một lần</strong> và hết hạn sau <strong>10 phút</strong>.
+          </li>
+          <li>
+            Token đồng hồ và token gửi tuyến (web/phím tắt) được tạo ngẫu nhiên bằng CSPRNG; máy chủ <strong>chỉ lưu bản băm SHA-256</strong>
+            trong Upstash Redis (không lưu token gốc). Bạn có thể cấp lại token phím tắt hoặc hủy ghép nối bất cứ lúc nào.
+          </li>
+          <li>
+            <strong>Nhớ đồng hồ trên trình duyệt (0.4.2):</strong> Web Planner lưu <code>senderToken</code> cục bộ trong <code>localStorage</code>
+            của chính trình duyệt bạn dùng để không phải mở Connect IQ hay nhập mã lại mỗi lần đổi tuyến. Khi bạn đổi trình duyệt, đổi điện thoại
+            hoặc xóa dữ liệu trình duyệt, phiên cục bộ sẽ mất và bạn cần ghép nối lại. Biệt danh đồng hồ (<code>watchLabel</code>, ví dụ <code>FR255-A1B2</code>)
+            chỉ dùng để hiển thị nhận biết thiết bị và <strong>không có quyền</strong> đọc/gửi tuyến.
+          </li>
+          <li>
+            Hộp thư chỉ giữ <strong>1 tuyến mới nhất</strong> đang chờ cho mỗi đồng hồ (hiệu lực 24 giờ).
+            Khi đồng hồ tải và giải mã thành công sẽ gửi xác nhận (ACK) để không tải lại ở lần mở sau.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Tính lại tuyến (0.5.2)</strong>
+        <ul>
+          <li>
+            Bạn có thể chọn Tính lại ngay. Khi bật tự tính lại và không tạm dừng, đồng hồ kiểm tra GPS đủ tin cậy, chuyển động và nhiều mẫu lệch tuyến hoặc đi ngược hướng. Hướng di chuyển chỉ dùng trên đồng hồ, không gửi lên máy chủ.
+          </li>
+          <li>
+            Mỗi lần tính lại tuyến, đồng hồ gửi <strong>một lần duy nhất</strong> phương tiện, bộ lọc cảnh báo, tọa độ hiện tại cùng điểm đến cuối và các điểm dừng còn lại qua HTTPS tới
+            <code>https://garmap.example.com/api/reroute</code> (rồi chuyển tiếp tới <strong>FOSSGIS Valhalla</strong> để tính tuyến theo phương tiện đã chọn mới).
+          </li>
+          <li>
+            Backend <strong>không ghi log tọa độ thô</strong>, <strong>không lưu lịch sử vị trí</strong> và <strong>không gửi vị trí theo chu kỳ</strong>.
+            Gói tuyến mới (reroute) được lưu tạm trong Upstash Redis với thời hạn tải <strong>6 giờ</strong> (sau đó hết hạn <code>410</code> và tự xóa sau thời gian chờ).
+          </li>
+          <li>
+            Bạn có thể tắt tính năng này bất cứ lúc nào trên đồng hồ: giữ <strong>UP</strong> → <strong>Tự định tuyến lại</strong> → <strong>TẮT</strong> (hoặc trong cài đặt <strong>Garmin Connect</strong>).
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Trên ứng dụng đồng hồ GarMap Community (0.4.2):</strong>
+        <ul>
+          <li>
+            Quyền <strong>Positioning (GPS / GNSS):</strong> đọc vị trí định vị (SatIQ, Chỉ GPS, Tất cả hệ thống hoặc Đa băng tần theo phần cứng hỗ trợ)
+            <em>cục bộ ngay trên đồng hồ</em> để chiếu lên tuyến, tính khoảng cách tới điểm rẽ, tốc độ, ETA và phát cảnh báo rẽ.
+            Ứng dụng <strong>không</strong> gửi tọa độ GPS thời gian thực lên máy chủ (chỉ gửi khi bạn yêu cầu tính lại hoặc khi tự tính lại được kích hoạt).
+          </li>
+          <li>
+            Quyền <strong>Communications:</strong> đồng hồ chỉ kiểm tra hộp thư ở foreground — một lần khi mở ứng dụng, một lần khi bấm <strong>START</strong> nếu lần mở đó chưa kiểm tra được, khi bạn chủ động chọn <strong>Kiểm tra tuyến</strong> / <strong>Nhận tuyến</strong> trong menu, hoặc khi đổi cài đặt.
+            Không chạy dịch vụ nền lặp liên tục để tiết kiệm pin và bảo đảm an toàn trên <code>fr255</code>.
+          </li>
+          <li>
+            <strong>An toàn khi đang dẫn đường:</strong> nếu có tuyến mới trong hộp thư lúc bạn đang di chuyển trên đường, đồng hồ chỉ báo trạng thái chờ và <strong>không tự ghi đè</strong> tuyến đang dẫn cho tới khi bạn dừng hoặc chủ động bấm nhận.
+          </li>
+          <li>
+            <strong>Lưu trữ trên đồng hồ:</strong> gói tuyến đã tải và token đồng hồ được lưu trong bộ nhớ ứng dụng cục bộ
+            (<code>Application.Storage</code>) để dùng khi mất mạng. Tuyến cũ chỉ bị thay thế sau khi tuyến mới tải xong, kiểm tra checksum và giải mã thành công.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Log ứng dụng &amp; giới hạn tốc độ:</strong> log ứng dụng của backend GarMap chỉ ghi siêu dữ liệu kỹ thuật
+        (mã tuyến, quãng đường, số chunk, dung lượng, thời gian xử lý) và <strong>không</strong> ghi tọa độ người dùng hay địa chỉ IP thô.
+        Bộ đếm chống lạm dụng (rate limit) lưu <strong>mã băm SHA-256 rút gọn của IP</strong> trong tối đa 120 giây.
+      </li>
+    </ul>
+
+    <h2>2. Nhà cung cấp hạ tầng và dịch vụ bên thứ ba</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dịch vụ / Nhà cung cấp</th>
+            <th>Mục đích sử dụng</th>
+            <th>Dữ liệu liên quan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vercel</strong> (khu vực <code>sin1</code>)</td>
+            <td>Lưu trữ giao diện web tĩnh và chạy API serverless.</td>
+            <td>Log truy cập hạ tầng tiêu chuẩn (IP, User-Agent, đường dẫn yêu cầu) theo chính sách của Vercel.</td>
+          </tr>
+          <tr>
+            <td><strong>Upstash Redis</strong> (khu vực <code>sin1</code>)</td>
+            <td>Lưu tạm gói tuyến theo mã ngẫu nhiên 6 ký tự và bộ đếm giới hạn tốc độ.</td>
+            <td>Gói tuyến đã đóng gói (tọa độ tương đối, chỉ dẫn rẽ, nhãn điểm đi/đến nếu có, hành lang đường phố và cảnh báo dọc tuyến) và khóa rate limit dạng băm SHA-256 rút gọn.</td>
+          </tr>
+          <tr>
+            <td><strong>FOSSGIS Valhalla</strong> (<code>valhalla1.openstreetmap.de</code>)</td>
+            <td>Định tuyến theo phương tiện đã chọn thử nghiệm (fair-use, không SLA production; dùng mặc định khi chưa cấu hình Vietmap hoặc tự dự phòng khi Vietmap lỗi/hết hạn mức/đi bộ).</td>
+            <td>Tọa độ điểm bắt đầu, điểm đến, điểm dừng và tọa độ tính lại tuyến (chỉ khi reroute kích hoạt) được gửi từ backend để tính tuyến và chỉ dẫn rẽ.</td>
+          </tr>
+          <tr>
+            <td><strong>VIETMAP Maps API</strong> (<code>maps.vietmap.vn</code>, tùy chọn khi backend có <code>VIETMAP_API_KEY</code> hoặc <code>VIETMAP_TILE_KEY</code>)</td>
+            <td>Định tuyến xe máy/ô tô, tìm kiếm địa điểm tại Việt Nam (<code>VIETMAP_API_KEY</code> chỉ ở backend). Tùy chọn tải ảnh nền Static Map <code>256×256</code> cho đồng hồ và nền bản đồ Web Planner (<code>VIETMAP_TILE_KEY</code>, giới hạn domain <code>garmap.example.com</code>); khi hết hạn mức <code>423</code> hoặc lỗi, hệ thống tự quay về OpenStreetMap France / OpenFreeMap.</td>
+            <td>Tọa độ điểm đi/đến/điểm dừng, tọa độ hiện tại khi reroute, từ khóa tìm kiếm, hoặc tâm ô lưới lượng tử hóa (<code>qx, qy</code> ở z15–z17) để tạo ảnh nền. Không gửi dữ liệu nhận dạng cá nhân; không lưu tọa độ thô trong log GarMap.</td>
+          </tr>
+          <tr>
+            <td><strong>Photon</strong> (<code>photon.komoot.io</code>)</td>
+            <td>Tìm kiếm gợi ý địa điểm và tra cứu địa chỉ công cộng từ liên kết (dự phòng khi không có Vietmap hoặc Vietmap lỗi/hết hạn mức).</td>
+            <td>Từ khóa và vùng ưu tiên. Khi phân tích liên kết, tọa độ ưu tiên được làm tròn đến 0,1° trước khi gửi Photon.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenFreeMap / OpenStreetMap</strong> (<code>tiles.openfreemap.org</code>, ODbL)</td>
+            <td>Hiển thị bản đồ trên trình duyệt và cung cấp vector tile z14 để backend cắt hành lang đường phố 220 m quanh tuyến cùng nhãn đường/POI/hồ cho chế độ dự phòng offline Vector.</td>
+            <td>Yêu cầu tile bản đồ theo vùng bao quanh tuyến đường đang lập.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenStreetMap France</strong> (<code>tile.openstreetmap.fr</code>, ODbL)</td>
+            <td>Cung cấp ảnh nền bản đồ raster (tùy chọn khi đồng hồ kết nối Bluetooth/mạng ở chế độ <strong>Tự động</strong>) đã ghép <code>256×256</code> và lượng tử hóa để hiển thị rõ tên đường, khối nhà, công viên, sông hồ trên màn hình FR255.</td>
+            <td>Chỉ gửi ô lưới lượng tử hóa (<code>qx, qy</code> ở mức zoom z15–z17, không gửi tọa độ GPS chính xác hay lịch sử vị trí) kèm cache tạm tối đa 24 giờ trên CDN. Bạn có thể chuyển sang <strong>Chỉ Vector</strong> trong menu đồng hồ bất cứ lúc nào.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Thời gian lưu trữ và cách xóa dữ liệu</h2>
+    <ul>
+      <li>
+        <strong>Hiệu lực mã tuyến:</strong> mỗi gói tuyến có hiệu lực tải về trong <strong>24 giờ</strong> kể từ lúc tạo.
+        Sau 24 giờ, mã tuyến hết hạn và API trả mã trạng thái <code>410</code> (không thể tải về được nữa).
+      </li>
+      <li>
+        <strong>Tự động xóa hoàn toàn trên Redis:</strong> để phân biệt mã đã hết hạn (<code>410</code>) với mã không tồn tại (<code>404</code>),
+        khóa dữ liệu trong Upstash Redis được giữ thêm tối đa <strong>24 giờ sau thời điểm hết hạn</strong> rồi tự động xóa hoàn toàn —
+        tức tối đa <strong>48 giờ</strong> kể từ lúc tạo gói.
+      </li>
+      <li>
+        <strong>Xóa ngay lập tức:</strong> bạn có thể bấm nút <strong>Xóa gói</strong> ngay trên Web Planner
+        (gọi <code>DELETE /api/routes/&lt;mã&gt;</code>) để xóa lập tức gói tuyến khỏi Upstash Redis mà không cần chờ hết hạn.
+      </li>
+      <li>
+        <strong>Xóa trên đồng hồ:</strong> gỡ ứng dụng <strong>GarMap Community</strong> khỏi đồng hồ hoặc tải một tuyến mới hợp lệ để ghi đè dữ liệu tuyến cũ.
+      </li>
+      <li>
+        <strong>Yêu cầu hỗ trợ hoặc xóa thủ công:</strong> nếu bạn không còn giữ trang web có nút xóa, hãy gửi email kèm mã tuyến 6 ký tự tới
+        <a href="mailto:maintainer@example.com">maintainer@example.com</a> để được xóa ngay.
+      </li>
+    </ul>
+
+    <h2>4. Bản quyền dữ liệu bản đồ</h2>
+    <p>
+      Dữ liệu bản đồ và đường phố sử dụng từ <strong>OpenStreetMap / OpenFreeMap</strong> theo giấy phép
+      <strong>ODbL</strong> (© OpenMapTiles © OpenStreetMap contributors).
+      Chức năng định tuyến theo phương tiện đã chọn sử dụng dịch vụ công cộng thử nghiệm <strong>FOSSGIS Valhalla</strong> (không có SLA production).
+      Bản trích xuất cảnh báo từ <a href="https://download.geofabrik.de/asia/vietnam/">Geofabrik Việt Nam</a> có thể thiếu hoặc cũ.
+      Số camera trên bản đồ không phản ánh toàn bộ camera phạt nguội ở Hà Nội hay Việt Nam.
+      Hãy theo biển báo và luật giao thông tại chỗ.
+    </p>
+
+    <h2>5. Cam kết &amp; Liên hệ</h2>
+    <ul>
+      <li>Không bán hoặc cho thuê dữ liệu cá nhân.</li>
+      <li>Không tích hợp quảng cáo hay công cụ theo dõi hành vi bên thứ ba trong GarMap Community 0.5.2.</li>
+      <li>Không theo dõi vị trí liên tục của người dùng trên máy chủ.</li>
+      <li>
+        Mọi câu hỏi về quyền riêng tư, hỗ trợ kỹ thuật hoặc yêu cầu xóa dữ liệu, vui lòng liên hệ:
+        <strong>YOUR_NAME_OR_ORGANIZATION</strong> — <a href="mailto:maintainer@example.com">maintainer@example.com</a>.
+      </li>
+    </ul>
+
+    <footer>
+      Chính sách này áp dụng cho GarMap Community 0.5.2 (<code>https://garmap.example.com</code>).
+      Nếu hành vi thu thập hoặc lưu trữ dữ liệu thay đổi ở các phiên bản sau, trang này sẽ được cập nhật trước khi phát hành.
+    </footer>
+  <p>Khi nhập liên kết, GarMap đọc phương tiện trong URL. Khi kiểm tra hộp thư, đồng hồ có thể gửi phương tiện đã chọn để máy chủ tính lại tuyến từ điểm đi trong gói. Khi đổi phương tiện có GPS, đồng hồ gửi vị trí hiện tại, đích và các điểm dừng còn lại để tính tuyến. Không gửi liên tục hướng di chuyển.</p>
+<p>Tên đường lân cận từ OpenStreetMap lưu cùng tuyến. Hộp thư giữ thông tin lần gửi gần nhất gồm nguồn, phương tiện, thời điểm gửi và xác nhận. Camera cố định OSM tại Việt Nam còn thưa. Tốc độ, hướng và chế độ vệ tinh không được truyền liên tục.</p>
+</main>
+</body>
+</html>

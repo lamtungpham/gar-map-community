@@ -1,0 +1,10 @@
+<properties>
+    <property id="routeCode" type="string"></property>
+    <property id="backendUrl" type="string">https://garmap.example.com</property>
+    <property id="simMode" type="boolean">false</property>
+    <property id="gnssMode" type="number">0</property>
+    <property id="autoReroute" type="boolean">true</property>
+    <property id="mapDark" type="boolean">false</property>
+    <property id="basemapMode" type="number">0</property>
+    <property id="vehicle" type="number">0</property>
+</properties>
