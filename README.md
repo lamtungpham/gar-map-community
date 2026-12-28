@@ -2,8 +2,10 @@
 
 GarMap Community là dự án độc lập, mã nguồn mở theo giấy phép MIT, đưa dẫn đường xe máy, ô tô và đi bộ lên **Garmin Forerunner 255 thường** (màn tròn 260 × 260, MIP, không cảm ứng, 5 nút). Dự án không phải sản phẩm chính thức của Garmin và hiện chỉ đóng gói cho Forerunner 255 thường, chưa hứa hỗ trợ 255S, 255 Music hay các mẫu Garmin khác.
 
-![GarMap giao diện Sáng](docs/screenshots/ui52/raster_day_260x260.png)
-![GarMap giao diện Tối](docs/screenshots/ui52/raster_night_260x260.png)
+<p align="center">
+  <img src="docs/screenshots/ui51/day_nav_1040.png" alt="GarMap giao diện Sáng trên Forerunner 255" width="260">
+  <img src="docs/screenshots/ui51/night_nav_1040.png" alt="GarMap giao diện Tối trên Forerunner 255" width="260">
+</p>
 
 ## Kiến trúc
 
@@ -47,8 +49,6 @@ Không dùng domain, email, UUID, khóa ký hay token của người khác. Mỗ
 Cài Garmin Connect IQ SDK và gói thiết bị Forerunner 255. Tạo UUID riêng cho app của bạn và thay placeholder `00000000-0000-4000-8000-000000000000` trong `manifest.xml`. Tạo khóa ký Connect IQ riêng, giữ ngoài repo, không commit khóa ký, file `.prg` hay `.iq` đã ký bằng khóa cá nhân nếu bạn không chủ đích phát hành bản build đó.
 
 Script `scripts/build_fr255.sh` và `scripts/run_sim.sh` là điểm bắt đầu cho build simulator và đóng gói Forerunner 255. Kiểm tra đường dẫn SDK, khóa ký và backend URL trên máy của bạn trước khi chạy. Cài bản build qua Connect IQ beta, sideload hoặc kênh phát hành của chính bạn.
-
-Lưu ý snapshot đầu: hãy kiểm tra hai phần dữ liệu nhị phân và dữ liệu lớn trong bản bạn tải về. Thứ nhất, các tệp PNG gồm `resources/drawables/launcher_icon.png`, `resources/fonts/vi_map_11_0.png`, `resources/fonts/vi_ui_15_0.png` và ảnh trong `docs/screenshots/ui51/`, `docs/screenshots/ui52/` có thể chưa kèm trong commit đầu tiên; build Watch App cần launcher icon và hai atlas font PNG, hoặc tạo lại atlas bằng `scripts/gen_vi_fonts.py` từ Be Vietnam Pro SemiBold theo giấy phép OFL, trước khi build. Thứ hai, nếu `planner/osm/vietnam-traffic.json` chỉ là placeholder rỗng với `updatedAt: null`, backend vẫn chạy và test vẫn qua nhưng chưa có cảnh báo camera hay giới hạn tốc độ; tạo dữ liệu thật theo [planner/osm/README.md](planner/osm/README.md) trước khi deploy.
 
 ## Ghép nối và phím tắt iPhone
 
